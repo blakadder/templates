@@ -22,9 +22,13 @@ Preflashed version is not available from all vendors!
 
 ## Flash Zigbee module
 
-**Zigbee module flashing is broken in recent versions of Tasmota!**
-You need older version (e.g. 9.5.0) likely manually compiled ([see below](#firmware-build)) for successful flashing of Zigbee module.
-Related tasmota issue: [#23001](https://github.com/arendst/Tasmota/issues/23001)
+~~**Zigbee module flashing is broken in recent versions of Tasmota!**~~
+~~You need older version (e.g. 9.5.0) likely manually compiled ([see below](#firmware-build)) for successful flashing of Zigbee module.~~
+~~Related tasmota issue: [#23001](https://github.com/arendst/Tasmota/issues/23001)~~
+
+Tasmota can now update the Zigbee firmware through the web page. This issue has been fixed in this commit: [#25225](https://github.com/arendst/Tasmota/pull/25225). You only need to update to the latest version (v16.1.0) to use it.
+There is also an automatically built version released specifically for the ZB-GW03 (with the ZB-GW03 template built in), which is re-released based on each Tasmota release tag: https://github.com/xsp1989/ZB-GW03-firmware/releases
+
 
 Download Zigbee module firmware (for example: [`ncp-uart-sw_6.7.8_115200.ota`](https://github.com/arendst/Tasmota/blob/development/tools/fw_SonoffZigbeeBridge_ezsp/ncp-uart-sw_6.7.8_115200.ota?raw=true)) from Tasmota GitHub located in [`Tasmota/tools/fw_SonoffZigbeeBridge_ezsp/`](https://github.com/arendst/Tasmota/blob/development/tools/fw_SonoffZigbeeBridge_ezsp).
 
