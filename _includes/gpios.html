@@ -492,21 +492,31 @@
 
 <table style="font-size: 1.25rem; width: 100%;">
     <tr><th>GPIO #</th><th>Component</th></tr>
+    {% comment %}Keep PWM channel limits aligned with Tasmota MAX_PWMS.{% endcomment %}
+    {% assign max_pwms = 5 %}
     {% if page.template9 != nil %}
     {% assign template = page.template9 | split: ':' %}
     {% elsif page.templatec2 != nil %}
     {% assign template = page.templatec2 | split: ':' %}
+    {% assign max_pwms = 6 %}
     {% elsif page.templatec3 != nil %}
     {% assign template = page.templatec3 | split: ':' %}
+    {% assign max_pwms = 6 %}
     {% elsif page.templatec6 != nil %}
     {% assign template = page.templatec6 | split: ':' %}
+    {% assign max_pwms = 6 %}
     {% elsif page.templates2 != nil %}
     {% assign template = page.templates2 | split: ':' %}
+    {% assign max_pwms = 8 %}
     {% elsif page.templates3 != nil %}
     {% assign template = page.templates3 | split: ':' %}
+    {% assign max_pwms = 8 %}
     {% elsif page.template32 != nil %}
     {% assign template = page.template32 | split: ':' %}
+    {% assign max_pwms = 16 %}
     {% endif %}
+      {% assign pwm_limit = 416 | plus: max_pwms %}
+      {% assign pwm_inv_limit = 448 | plus: max_pwms %}
       {% assign gpios = template[2] | remove: '[' | remove: '],"FLAG"' | split: ',' %}
       {% for gpio in gpios %}
     <tr style="white-space: nowrap;">
@@ -1087,7 +1097,11 @@
             {% when "5056" %}
             CAM_SIOC
             {% when "5088" %}
-            CAM_DATA 1
+                {% if page.template9 != nil %}
+                TCP Tx
+                {% else %}
+                CAM_DATA 1
+                {% endif %}
             {% when "5089" %}
             CAM_DATA 2
             {% when "5090" %}
@@ -1103,7 +1117,11 @@
             {% when "5095" %}
             CAM_DATA 8
             {% when "5120" %}
-            CAM_VSYNC
+                {% if page.template9 != nil %}
+                TCP Rx
+                {% else %}
+                CAM_VSYNC
+                {% endif %}
             {% when "5152" %}
             CAM_HREF
             {% when "5184" %}
@@ -1118,6 +1136,18 @@
             Button_tc
             {% when "5440" %}
             BL0940 Rx
+            {% when "5472" %}
+                {% if page.template9 != nil %}
+                WE517 Rx
+                {% else %}
+                TCP Tx
+                {% endif %}
+            {% when "5504" %}
+                {% if page.template9 != nil %}
+                AS608 Tx
+                {% else %}
+                TCP Rx
+                {% endif %}
             {% when "5536" %}
             ETH POWER
             {% when "5568" %}
@@ -1349,7 +1379,14 @@
             {% when "9952" %}
             ModBr Tx Ena
             {% else %}
-            ???
+                {% assign component = gpio | plus: 0 %}
+                {% if component >= 421 and component < pwm_limit %}
+                PWM {{ component | minus: 415 }}
+                {% elsif component >= 453 and component < pwm_inv_limit %}
+                PWM_i {{ component | minus: 447 }}
+                {% else %}
+                ???
+                {% endif %}
             {% endcase %}
         </td class="small">
     </tr>
