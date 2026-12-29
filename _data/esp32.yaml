@@ -332,6 +332,28 @@
   label: PWM4
 - component: 420
   label: PWM5
+- component: 421
+  label: PWM6
+- component: 422
+  label: PWM7
+- component: 423
+  label: PWM8
+- component: 424
+  label: PWM9
+- component: 425
+  label: PWM10
+- component: 426
+  label: PWM11
+- component: 427
+  label: PWM12
+- component: 428
+  label: PWM13
+- component: 429
+  label: PWM14
+- component: 430
+  label: PWM15
+- component: 431
+  label: PWM16
 - component: 448
   label: PWM_i1
 - component: 449
@@ -342,6 +364,28 @@
   label: PWM_i4
 - component: 452
   label: PWM_i5
+- component: 453
+  label: PWM_i6
+- component: 454
+  label: PWM_i7
+- component: 455
+  label: PWM_i8
+- component: 456
+  label: PWM_i9
+- component: 457
+  label: PWM_i10
+- component: 458
+  label: PWM_i11
+- component: 459
+  label: PWM_i12
+- component: 460
+  label: PWM_i13
+- component: 461
+  label: PWM_i14
+- component: 462
+  label: PWM_i15
+- component: 463
+  label: PWM_i16
 - component: 480
   label: Buzzer
 - component: 512
